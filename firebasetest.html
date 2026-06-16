@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vynex Firebase Final Test</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #0a0a0a;
+            color: #0f0;
+        }
+        .card {
+            background: #111;
+            border: 1px solid #0f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+        button:hover { background: #0a0; }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            background: #222;
+            border: 1px solid #0f0;
+            color: #0f0;
+            border-radius: 5px;
+        }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        .pending { color: #ff0; }
+        .log {
+            background: #000;
+            padding: 10px;
+            font-size: 11px;
+            border-radius: 5px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+        }
+        .log-entry {
+            border-bottom: 1px solid #333;
+            padding: 5px;
+            margin: 3px 0;
+        }
+        h3 { color: #0f0; margin-top: 0; }
+        hr { border-color: #333; }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔥 Vynex Firebase Debug Tool</h1>
+    <p>This will identify the EXACT issue with your Firebase connection</p>
+
+    <div class="card">
+        <h3>🔧 Step 1: Check Firestore Status</h3>
+        <button onclick="checkFirestoreStatus()">Check Firestore Status</button>
+        <button onclick="testWithTimeout()">Test with Timeout (30s)</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <div class="card">
+        <h3>📧 Quick Contact Test</h3>
+        <input type="text" id="quickName" placeholder="Name" value="Quick Test">
+        <input type="email" id="quickEmail" placeholder="Email" value="quick@test.com">
+        <button onclick="quickContactTest()">Quick Test</button>
+    </div>
+
+    <div class="card">
+        <h3>📋 Detailed Debug Log</h3>
+        <div id="debugLog" class="log"></div>
+    </div>
+
+    <!-- Load Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkzqN1V0nixBOEZBpPfMVdGmDEceU0Tho",
+            authDomain: "vynex-techologies.firebaseapp.com",
+            projectId: "vynex-techologies",
+            storageBucket: "vynex-techologies.firebasestorage.app",
+            messagingSenderId: "661635590160",
+            appId: "1:661635590160:web:559951d751979ed93d4295"
+        };
+        
+        let db = null;
+        let firestoreInitialized = false;
+        
+        function addLog(message, type = 'info') {
+            const logDiv = document.getElementById('debugLog');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const timestamp = new Date().toLocaleTimeString();
+            let color = '#0f0';
+            let emoji = 'ℹ️';
+            if (type === 'success') { color = '#0f0'; emoji = '✅'; }
+            if (type === 'error') { color = '#f00'; emoji = '❌'; }
+            if (type === 'warning') { color = '#ff0'; emoji = '⚠️'; }
+            if (type === 'pending') { color = '#ff0'; emoji = '⏳'; }
+            entry.innerHTML = `<span style="color: #888">[${timestamp}]</span> <span style="color: ${color}">${emoji} ${message}</span>`;
+            logDiv.appendChild(entry);
+            entry.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            console.log(message);
+        }
+        
+        // Initialize Firebase with error tracking
+        function initFirebase() {
+            try {
+                addLog('Initializing Firebase...', 'pending');
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                
+                // Test if Firestore is accessible
+                addLog('Firebase initialized successfully!', 'success');
+                addLog(`Project: ${firebaseConfig.projectId}`, 'success');
+                firestoreInitialized = true;
+                return true;
+            } catch (error) {
+                addLog(`Firebase init failed: ${error.message}`, 'error');
+                return false;
+            }
+        }
+        
+        // Check Firestore status with detailed info
+        async function checkFirestoreStatus() {
+            if (!initFirebase()) return;
+            
+            addLog('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            addLog('CHECKING FIRESTORE STATUS', 'info');
+            addLog('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            
+            // Check 1: Is Firestore enabled?
+            addLog('✓ Checking if Firestore is enabled...', 'pending');
+            
+            // Check 2: Try to get server time
+            try {
+                const testRef = db.collection('_status_check').doc('test');
+                await testRef.set({
+                    check: Date.now(),
+                    message: 'Status check'
+                });
+                addLog('✓ Firestore is ENABLED and WRITABLE!', 'success');
+                
+                // Clean up
+                await testRef.delete();
+                addLog('✓ Cleanup successful', 'success');
+                
+            } catch (error) {
+                addLog(`✗ Firestore ERROR: ${error.message}`, 'error');
+                
+                if (error.message.includes('Missing or insufficient permissions')) {
+                    addLog('🔧 SOLUTION: Update Firestore rules:', 'warning');
+                    addLog('   1. Go to Firebase Console → Firestore → Rules', 'warning');
+                    addLog('   2. Replace rules with: allow read, write: if true;', 'warning');
+                    addLog('   3. Click Publish', 'warning');
+                }
+                if (error.message.includes('Network')) {
+                    addLog('🔧 SOLUTION: Check your internet connection', 'warning');
+                }
+                if (error.message.includes('not found')) {
+                    addLog('🔧 SOLUTION: Enable Firestore in Firebase Console', 'warning');
+                    addLog('   Go to: Firebase Console → Build → Firestore → Create Database', 'warning');
+                }
+            }
+        }
+        
+        // Test with timeout to prevent hanging
+        async function testWithTimeout() {
+            if (!initFirebase()) return;
+            
+            addLog('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            addLog('RUNNING TIMEOUT TEST (30 seconds max)', 'info');
+            addLog('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => reject(new Error('TIMEOUT - Firestore not responding')), 30000);
+            });
+            
+            const writePromise = db.collection('_timeout_test').add({
+                test: Date.now(),
+                message: 'Timeout test'
+            });
+            
+            try {
+                const result = await Promise.race([writePromise, timeoutPromise]);
+                addLog(`✓ Write successful! Document ID: ${result.id}`, 'success');
+                
+                // Clean up
+                await db.collection('_timeout_test').doc(result.id).delete();
+                addLog('✓ Cleanup successful', 'success');
+                
+            } catch (error) {
+                addLog(`✗ Operation failed: ${error.message}`, 'error');
+                
+                if (error.message.includes('TIMEOUT')) {
+                    addLog('🔧 Firestore is not responding. Possible causes:', 'warning');
+                    addLog('   1. Firestore database not created', 'warning');
+                    addLog('   2. Wrong region/location settings', 'warning');
+                    addLog('   3. Network/firewall blocking', 'warning');
+                }
+            }
+        }
+        
+        // Quick contact test
+        async function quickContactTest() {
+            if (!initFirebase()) return;
+            
+            const name = document.getElementById('quickName').value;
+            const email = document.getElementById('quickEmail').value;
+            
+            addLog(`Testing contact save: ${name} / ${email}`, 'pending');
+            
+            try {
+                const docRef = await db.collection("contacts").add({
+                    fullName: name,
+                    email: email,
+                    message: "Quick test message",
+                    type: "contact",
+                    status: "unread",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                addLog(`✓ CONTACT SAVED! ID: ${docRef.id}`, 'success');
+                addLog(`  View at: Firebase Console → Firestore → contacts`, 'success');
+            } catch (error) {
+                addLog(`✗ Failed: ${error.message}`, 'error');
+                
+                if (error.message.includes('permission')) {
+                    addLog('🔧 SOLUTION: Update Firestore rules to allow writes', 'warning');
+                    addLog('   Current rules are blocking the write operation', 'warning');
+                }
+            }
+        }
+        
+        function clearLog() {
+            document.getElementById('debugLog').innerHTML = '';
+            addLog('✨ Log cleared', 'success');
+            addLog('Click "Check Firestore Status" to begin', 'info');
+        }
+        
+        // Auto-run initial check
+        setTimeout(() => {
+            addLog('═══════════════════════════════════════', 'info');
+            addLog('🔥 VYNEX FIREBASE DEBUG TOOL READY', 'success');
+            addLog('═══════════════════════════════════════', 'info');
+            addLog('', 'info');
+            addLog('Click "Check Firestore Status" first', 'info');
+            addLog('This will identify the exact problem', 'info');
+        }, 500);
+    </script>
+</body>
+</html>

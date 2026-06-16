@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Vynex Technologies — Transforming Ideas into Digital Reality. Premium web development, system development, ICT consultancy and digital solutions for Africa." />
+  <meta name="keywords" content="web development Kenya, software developer Nairobi, ICT solutions, custom software, Vynex Technologies, system development, networking Kenya" />
+  <meta name="author" content="Vynex Technologies" />
+  <meta property="og:title" content="Vynex Technologies | Digital Solutions for Africa" />
+  <meta property="og:description" content="Premium web development, enterprise systems, and ICT solutions built for African businesses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vynex.tech" />
+  <title>Vynex Technologies | Transforming Ideas into Digital Reality</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      --bg:        #04080f;
+      --bg2:       #080d18;
+      --bg3:       #0c1220;
+      --blue:      #0062ff;
+      --blue2:     #338bff;
+      --cyan:      #00d4ff;
+      --gold:      #f5a623;
+      --gold2:     #ffd27a;
+      --white:     #ffffff;
+      --text:      #dce8ff;
+      --muted:     #6b84a8;
+      --border:    rgba(255,255,255,0.07);
+      --glass:     rgba(12,18,32,0.75);
+      --radius:    14px;
+      --radius-lg: 24px;
+      --nav-h:     72px;
+      --t:         all 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;overflow-x:hidden;}
+    body{
+      font-family:'Plus Jakarta Sans',sans-serif;
+      background:var(--bg);color:var(--text);
+      line-height:1.65;overflow-x:hidden;
+      cursor:none;
+    }
+    @media(max-width:768px){body{cursor:auto;}}
+    img{max-width:100%;display:block;loading:lazy;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:var(--bg);}
+    ::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+    ::selection{background:var(--blue);color:#fff;}
+
+    /* =============================================
+       SCROLL PROGRESS
+    ============================================= */
+    .scroll-bar{
+      position:fixed;top:0;left:0;width:0%;height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold));
+      z-index:99999;transition:width .1s linear;
+    }
+
+    /* =============================================
+       CUSTOM CURSOR
+    ============================================= */
+    .cur-dot,.cur-ring{
+      position:fixed;pointer-events:none;z-index:99998;
+      border-radius:50%;transform:translate(-50%,-50%);
+      transition:transform .08s;
+    }
+    .cur-dot{width:8px;height:8px;background:var(--cyan);}
+    .cur-ring{
+      width:38px;height:38px;
+      border:1.5px solid rgba(0,212,255,.5);
+      transition:width .2s,height .2s,background .2s,border-color .2s,transform .08s;
+    }
+    .cur-ring.hovering{
+      width:52px;height:52px;
+      background:rgba(0,212,255,.08);
+      border-color:var(--cyan);
+    }
+    @media(max-width:768px){.cur-dot,.cur-ring{display:none;}}
+
+    /* =============================================
+       SPLASH SCREEN
+    ============================================= */
+    .splash{
+      position:fixed;inset:0;z-index:100000;
+      background:var(--bg);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+      transition:opacity .6s ease,visibility .6s ease;
+    }
+    .splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+    .splash-logo{
+      font-size:3rem;font-weight:800;
+      background:linear-gradient(135deg,var(--white) 30%,var(--cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      animation:splashPop 1s cubic-bezier(.2,.9,.4,1.1) both;
+    }
+    .splash-logo span{-webkit-text-fill-color:var(--cyan);}
+    @keyframes splashPop{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+    .splash-tagline{color:var(--muted);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;}
+    .splash-track{
+      width:180px;height:2px;
+      background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;
+    }
+    .splash-fill{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--blue),var(--cyan));
+      animation:splashLoad 1.6s ease forwards;
+    }
+    @keyframes splashLoad{to{width:100%;}}
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      height:var(--nav-h);
+      display:flex;align-items:center;
+      padding:0 3rem;
+      justify-content:space-between;
+      transition:var(--t);
+    }
+    .nav.solid{
+      background:rgba(4,8,15,.95);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+      box-shadow:0 4px 30px rgba(0,0,0,.4);
+    }
+    .nav-logo{
+      font-size:1.55rem;font-weight:800;letter-spacing:-.5px;
+      background:linear-gradient(135deg,var(--white) 40%,var(--cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .nav-logo span{-webkit-text-fill-color:var(--cyan);}
+    .nav-links{display:flex;gap:2rem;align-items:center;}
+    .nav-links a{
+      font-size:.85rem;font-weight:600;letter-spacing:.3px;
+      color:rgba(220,232,255,.7);
+      position:relative;padding-bottom:3px;transition:color .25s;
+    }
+    .nav-links a::after{
+      content:'';position:absolute;bottom:0;left:0;
+      width:0;height:2px;background:var(--cyan);
+      border-radius:1px;transition:width .3s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active{color:var(--white);}
+    .nav-links a:hover::after,
+    .nav-links a.active::after{width:100%;}
+    .nav-cta-btn{
+      background:linear-gradient(135deg,var(--blue),#0048c2);
+      color:var(--white)!important;
+      padding:9px 22px;border-radius:30px;
+      font-weight:700;font-size:.8rem;letter-spacing:.5px;
+      box-shadow:0 4px 18px rgba(0,98,255,.4);
+      transition:var(--t)!important;
+    }
+    .nav-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,98,255,.6);}
+    .nav-cta-btn::after{display:none!important;}
+    .hbg{
+      display:none;flex-direction:column;gap:5px;
+      background:none;border:none;cursor:pointer;padding:4px;z-index:1001;
+    }
+    .hbg span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:var(--t);}
+    .hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+    .hbg.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+    .hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+    /* Mobile Nav Drawer */
+    .mobile-drawer{
+      position:fixed;top:0;right:-100%;bottom:0;
+      width:min(300px,85vw);
+      background:rgba(8,13,24,.98);backdrop-filter:blur(20px);
+      border-left:1px solid var(--border);
+      z-index:1000;
+      display:flex;flex-direction:column;
+      padding:calc(var(--nav-h) + 1.5rem) 2rem 2rem;
+      gap:0;
+      transition:right .35s cubic-bezier(.4,0,.2,1);
+    }
+    .mobile-drawer.open{right:0;}
+    .mobile-drawer a{
+      display:block;padding:1rem 0;
+      font-size:1.1rem;font-weight:600;
+      color:var(--text);
+      border-bottom:1px solid var(--border);
+      transition:color .2s,padding-left .2s;
+    }
+    .mobile-drawer a:last-child{border:none;}
+    .mobile-drawer a:hover{color:var(--cyan);padding-left:8px;}
+    .mobile-drawer .m-cta{
+      margin-top:1.5rem;text-align:center;
+      background:linear-gradient(135deg,var(--blue),#0048c2);
+      color:#fff!important;border-radius:30px;border:none;
+    }
+    .drawer-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.6);
+      z-index:999;opacity:0;pointer-events:none;transition:opacity .35s;
+    }
+    .drawer-overlay.open{opacity:1;pointer-events:all;}
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero{
+      position:relative;min-height:100vh;
+      display:flex;align-items:center;
+      padding-top:var(--nav-h);
+      overflow:hidden;
+    }
+    #hero-canvas{position:absolute;inset:0;z-index:0;}
+    .hero-grid-bg{
+      position:absolute;inset:0;z-index:0;
+      background-image:
+        linear-gradient(rgba(0,98,255,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,98,255,.04) 1px,transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+    }
+    .hero-glow{
+      position:absolute;top:20%;left:50%;transform:translateX(-50%);
+      width:800px;height:400px;
+      background:radial-gradient(ellipse,rgba(0,98,255,.12) 0%,transparent 70%);
+      z-index:0;pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;z-index:2;
+      max-width:1240px;margin:0 auto;padding:0 2rem;
+      display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;
+      width:100%;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);
+      color:var(--cyan);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+      padding:6px 16px;border-radius:30px;margin-bottom:1.4rem;
+    }
+    .hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.4);}}
+    .hero-h1{
+      font-size:clamp(2.5rem,5.5vw,4.4rem);
+      font-weight:800;line-height:1.1;margin-bottom:1.2rem;
+    }
+    .hero-h1 .line1{
+      display:block;
+      background:linear-gradient(135deg,var(--white) 50%,rgba(220,232,255,.7));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero-h1 .line2{
+      display:block;
+      background:linear-gradient(135deg,var(--blue2),var(--cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero-typewriter{
+      font-size:clamp(1rem,2.2vw,1.4rem);font-weight:600;
+      color:var(--cyan);min-height:2rem;margin-bottom:1.2rem;
+    }
+    .tw-cursor{
+      display:inline-block;width:2px;height:1.1em;
+      background:var(--gold);margin-left:3px;vertical-align:middle;
+      animation:blink .8s step-end infinite;
+    }
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+    .hero-desc{
+      color:var(--muted);font-size:1.02rem;line-height:1.8;
+      max-width:480px;margin-bottom:2rem;
+    }
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem;}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      font-family:'Plus Jakarta Sans',sans-serif;
+      font-weight:700;font-size:.83rem;letter-spacing:.5px;text-transform:uppercase;
+      padding:13px 28px;border-radius:30px;
+      cursor:pointer;border:none;transition:var(--t);
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--blue),#0048c2);color:#fff;
+      box-shadow:0 6px 24px rgba(0,98,255,.4);
+    }
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(0,98,255,.6);}
+    .btn-ghost{
+      background:rgba(255,255,255,.06);color:var(--white);
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);}
+    .btn-gold{
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#0a0a00;
+      box-shadow:0 6px 22px rgba(245,166,35,.35);
+    }
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(245,166,35,.52);}
+    .btn-sm{padding:9px 18px;font-size:.76rem;}
+    .btn-green{
+      background:#25d366;color:#fff;
+      box-shadow:0 6px 22px rgba(37,211,102,.3);
+    }
+    .btn-green:hover{transform:translateY(-3px);background:#1db855;box-shadow:0 12px 34px rgba(37,211,102,.48);}
+
+    .hero-stats{display:flex;gap:2.5rem;}
+    .hs-num{
+      font-size:2.1rem;font-weight:800;display:block;line-height:1;
+      background:linear-gradient(135deg,var(--white),var(--cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hs-label{font-size:.72rem;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;}
+
+    /* Hero visual - simplified without code card */
+    .hero-visual{position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;}
+    .hero-glow-card{
+      background:rgba(12,18,32,.6);backdrop-filter:blur(16px);
+      border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:2.5rem;text-align:center;max-width:400px;margin:0 auto;
+    }
+    .hero-glow-icon{
+      font-size:3rem;color:var(--cyan);margin-bottom:1rem;
+    }
+    .hero-glow-text{
+      color:var(--muted);font-size:.9rem;line-height:1.6;
+    }
+    .hero-glow-text strong{color:var(--white);}
+
+    /* Floating badges */
+    .fb{
+      position:absolute;
+      background:rgba(8,13,24,.9);backdrop-filter:blur(12px);
+      border:1px solid var(--border);border-radius:12px;
+      padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem;
+      font-size:.78rem;font-weight:600;white-space:nowrap;
+      box-shadow:0 8px 28px rgba(0,0,0,.4);
+      animation:floatBadge 3.5s ease-in-out infinite;
+    }
+    .fb:nth-child(1){top:-16px;right:40px;animation-delay:0s;}
+    .fb:nth-child(2){bottom:20px;left:-24px;animation-delay:1.2s;}
+    .fb-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);}
+    @keyframes floatBadge{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+    /* =============================================
+       SECTION COMMONS
+    ============================================= */
+    section{position:relative;z-index:1;}
+    .sec{padding:110px 0;}
+    .sec-alt{background:var(--bg2);}
+    .sec-alt2{background:var(--bg3);}
+    .container{max-width:1240px;margin:0 auto;padding:0 2rem;}
+    .sec-tag{
+      display:inline-flex;align-items:center;gap:7px;
+      background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);
+      color:var(--cyan);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+      padding:5px 14px;border-radius:25px;margin-bottom:1rem;
+    }
+    .sec-title{
+      font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;
+      line-height:1.15;margin-bottom:.8rem;
+    }
+    .sec-title .hl{
+      background:linear-gradient(135deg,var(--blue2),var(--cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .sec-sub{color:var(--muted);font-size:1rem;max-width:550px;line-height:1.8;}
+    .sec-head{text-align:center;margin-bottom:60px;}
+    .sec-head .sec-sub{margin:0 auto;}
+    .divider{
+      width:50px;height:3px;border-radius:2px;
+      background:linear-gradient(90deg,var(--blue),var(--cyan));
+      margin-top:12px;
+    }
+    .sec-head .divider{margin:12px auto 0;}
+
+    /* =============================================
+       ABOUT
+    ============================================= */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .about-img-wrap{position:relative;}
+    .about-img{
+      width:100%;aspect-ratio:4/5;object-fit:cover;
+      border-radius:var(--radius-lg);
+      box-shadow:0 28px 70px rgba(0,0,0,.55);
+    }
+    .about-float-card{
+      position:absolute;bottom:-24px;right:-24px;
+      background:rgba(12,18,32,.95);backdrop-filter:blur(14px);
+      border:1px solid var(--border);border-radius:var(--radius);
+      padding:1.1rem 1.4rem;
+    }
+    .afc-num{
+      font-size:2rem;font-weight:800;color:var(--cyan);display:block;line-height:1;
+    }
+    .afc-label{font-size:.75rem;color:var(--muted);margin-top:2px;}
+    .about-intro{color:rgba(220,232,255,.8);font-size:1rem;line-height:1.85;margin-bottom:1.6rem;}
+    .mvv-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem;}
+    .mvv-card{
+      padding:1.2rem;border-radius:var(--radius);
+      background:rgba(255,255,255,.03);border:1px solid var(--border);
+      transition:var(--t);
+    }
+    .mvv-card:hover{border-color:rgba(0,212,255,.25);background:rgba(0,212,255,.04);}
+    .mvv-card.span2{grid-column:span 2;}
+    .mvv-icon{
+      width:42px;height:42px;border-radius:10px;
+      background:linear-gradient(135deg,var(--blue),rgba(0,212,255,.5));
+      display:flex;align-items:center;justify-content:center;
+      font-size:1rem;margin-bottom:.9rem;
+    }
+    .mvv-card h3{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+    .mvv-card p{font-size:.83rem;color:var(--muted);line-height:1.65;}
+    .values-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
+    .v-tag{
+      background:rgba(0,98,255,.1);color:var(--blue2);
+      font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:20px;
+      border:1px solid rgba(0,98,255,.2);
+    }
+
+    /* =============================================
+       SERVICES
+    ============================================= */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1.4rem;
+    }
+    .svc-card{
+      padding:1.8rem 1.5rem;border-radius:var(--radius-lg);
+      background:rgba(12,18,32,.8);border:1px solid var(--border);
+      transition:var(--t);position:relative;overflow:hidden;
+    }
+    .svc-card::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(0,98,255,.1),rgba(0,212,255,.05));
+      opacity:0;transition:opacity .3s;
+    }
+    .svc-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+    .svc-card:hover::after{opacity:1;}
+    .svc-card:hover .svc-icon{transform:scale(1.1) rotate(4deg);}
+    .svc-card:hover .svc-arrow{background:var(--cyan);color:var(--bg);}
+    .svc-icon{
+      width:52px;height:52px;border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),rgba(0,212,255,.6));
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.3rem;margin-bottom:1.1rem;transition:var(--t);
+      position:relative;z-index:1;
+    }
+    .svc-name{font-size:1rem;font-weight:700;margin-bottom:.5rem;position:relative;z-index:1;}
+    .svc-desc{font-size:.8rem;color:var(--muted);line-height:1.65;position:relative;z-index:1;}
+    .svc-arrow{
+      position:absolute;bottom:1.2rem;right:1.2rem;
+      width:30px;height:30px;border-radius:50%;
+      background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.8rem;color:var(--cyan);transition:var(--t);z-index:1;
+    }
+
+    /* =============================================
+       SKILLS
+    ============================================= */
+    .skills-wrap{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:1rem 4rem;
+    }
+    .skill-row{margin-bottom:.5rem;}
+    .skill-meta{display:flex;justify-content:space-between;margin-bottom:7px;}
+    .skill-name{font-weight:600;font-size:.9rem;}
+    .skill-pct{font-size:.82rem;color:var(--cyan);font-weight:700;}
+    .skill-track{height:7px;border-radius:4px;background:rgba(255,255,255,.07);}
+    .skill-fill{
+      height:100%;border-radius:4px;width:0;
+      background:linear-gradient(90deg,var(--blue),var(--cyan));
+      transition:width 1.5s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* =============================================
+       STATS STRIP
+    ============================================= */
+    .stats-strip{
+      background:linear-gradient(135deg,#001a66 0%,var(--blue) 50%,#001a66 100%);
+      padding:60px 0;position:relative;overflow:hidden;
+    }
+    .stats-strip::before{
+      content:'';position:absolute;inset:0;
+      background:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 1px,transparent 0,transparent 50%);
+      background-size:20px 20px;
+    }
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+    .st-num{
+      font-size:clamp(2.4rem,5vw,3.5rem);font-weight:800;
+      color:var(--white);display:block;line-height:1;
+    }
+    .st-label{font-size:.75rem;color:rgba(255,255,255,.65);letter-spacing:1.5px;text-transform:uppercase;margin-top:.4rem;}
+
+    /* =============================================
+       PROJECTS
+    ============================================= */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;}
+    .proj-card{
+      border-radius:var(--radius-lg);overflow:hidden;
+      background:rgba(12,18,32,.8);border:1px solid var(--border);
+      transition:var(--t);
+    }
+    .proj-card:hover{transform:translateY(-8px);border-color:rgba(0,212,255,.28);box-shadow:0 28px 64px rgba(0,0,0,.5);}
+    .proj-thumb{height:220px;overflow:hidden;position:relative;}
+    .proj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+    .proj-card:hover .proj-thumb img{transform:scale(1.06);}
+    .proj-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(4,8,15,.95) 0%,transparent 55%);
+    }
+    .proj-tags{
+      position:absolute;top:12px;left:12px;
+      display:flex;gap:6px;flex-wrap:wrap;
+    }
+    .p-tag{
+      background:rgba(4,8,15,.8);backdrop-filter:blur(8px);
+      color:var(--cyan);font-size:.68rem;font-weight:700;letter-spacing:.6px;
+      padding:3px 10px;border-radius:20px;border:1px solid rgba(0,212,255,.2);
+    }
+    .proj-body{padding:1.4rem;}
+    .proj-name{font-size:1.1rem;font-weight:700;margin-bottom:.4rem;}
+    .proj-desc{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem;}
+    .proj-links{display:flex;gap:.7rem;}
+
+    /* =============================================
+       TESTIMONIALS
+    ============================================= */
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+    .testi-card{
+      padding:1.8rem;border-radius:var(--radius-lg);
+      background:rgba(12,18,32,.8);border:1px solid var(--border);
+      transition:var(--t);position:relative;
+    }
+    .testi-card:hover{border-color:rgba(0,212,255,.22);transform:translateY(-5px);}
+    .testi-card::before{
+      content:'\201C';position:absolute;top:1rem;right:1.3rem;
+      font-size:5rem;color:rgba(0,212,255,.08);line-height:1;
+    }
+    .stars{color:var(--gold);font-size:.88rem;margin-bottom:.8rem;}
+    .testi-text{font-size:.88rem;color:rgba(220,232,255,.8);line-height:1.78;font-style:italic;margin-bottom:1.3rem;}
+    .testi-author{display:flex;align-items:center;gap:.8rem;}
+    .t-avatar{
+      width:44px;height:44px;border-radius:50%;flex-shrink:0;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;font-size:.9rem;
+    }
+    .t-name{font-weight:700;font-size:.88rem;}
+    .t-role{font-size:.72rem;color:var(--muted);}
+
+    /* =============================================
+       FAQ
+    ============================================= */
+    .faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.9rem;}
+    .faq-item{
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.03);border:1px solid var(--border);
+      overflow:hidden;transition:border-color .3s;
+    }
+    .faq-item.open{border-color:rgba(0,212,255,.3);}
+    .faq-q{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.2rem 1.5rem;cursor:pointer;
+      font-weight:600;font-size:.93rem;transition:color .3s;
+    }
+    .faq-item.open .faq-q{color:var(--cyan);}
+    .faq-ico{
+      width:28px;height:28px;border-radius:50%;
+      background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.82rem;color:var(--cyan);flex-shrink:0;
+      transition:transform .3s;
+    }
+    .faq-item.open .faq-ico{transform:rotate(45deg);}
+    .faq-a{
+      max-height:0;overflow:hidden;
+      padding:0 1.5rem;
+      transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;
+      font-size:.87rem;color:var(--muted);line-height:1.8;
+    }
+    .faq-item.open .faq-a{max-height:200px;padding:0 1.5rem 1.2rem;}
+
+    /* =============================================
+       CONTACT
+    ============================================= */
+    .contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3.5rem;align-items:start;}
+    .ci-card{
+      background:rgba(12,18,32,.8);backdrop-filter:blur(14px);
+      border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:2rem;margin-bottom:1rem;
+    }
+    .ci-row{
+      display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1.2rem;
+    }
+    .ci-row:last-child{margin-bottom:0;}
+    .ci-icon{
+      width:44px;height:44px;border-radius:12px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--blue),rgba(0,212,255,.6));
+      display:flex;align-items:center;justify-content:center;font-size:.95rem;
+    }
+    .ci-label{font-size:.7rem;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px;}
+    .ci-val{font-weight:600;font-size:.9rem;}
+    .ci-val a{color:var(--text);transition:color .2s;}
+    .ci-val a:hover{color:var(--cyan);}
+    .social-row{display:flex;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap;}
+    .soc-btn{
+      width:42px;height:42px;border-radius:10px;
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1rem;transition:var(--t);color:var(--text);
+    }
+    .soc-btn:hover{background:rgba(0,212,255,.1);border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);}
+    .cf-card{
+      background:rgba(12,18,32,.8);backdrop-filter:blur(14px);
+      border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:2.4rem;
+    }
+    .form-tabs{display:flex;gap:.6rem;margin-bottom:1.8rem;}
+    .f-tab{
+      flex:1;padding:10px;background:rgba(255,255,255,.04);
+      border:1px solid var(--border);border-radius:10px;
+      color:var(--muted);font-size:.82rem;font-weight:600;
+      cursor:pointer;transition:var(--t);font-family:'Plus Jakarta Sans',sans-serif;
+    }
+    .f-tab.active{background:linear-gradient(135deg,var(--blue),#0048c2);color:#fff;border-color:var(--blue);}
+    .cf{display:none;}
+    .cf.active{display:block;}
+    .fg{margin-bottom:1rem;}
+    .fg label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+    .fg input,.fg select,.fg textarea{
+      width:100%;padding:12px 15px;
+      background:rgba(255,255,255,.05);
+      border:1.5px solid var(--border);border-radius:11px;
+      color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;
+      transition:border-color .25s,box-shadow .25s;outline:none;
+    }
+    .fg input:focus,.fg select:focus,.fg textarea:focus{
+      border-color:var(--cyan);
+      box-shadow:0 0 0 3px rgba(0,212,255,.1);
+    }
+    .fg textarea{resize:vertical;min-height:120px;}
+    .fg select option{background:var(--bg2);}
+    .form-row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+    .success-msg{
+      display:none;background:rgba(0,200,100,.08);
+      border:1px solid rgba(0,200,100,.25);border-radius:12px;
+      padding:1.2rem;text-align:center;font-size:.88rem;
+      color:#4ade80;align-items:center;gap:.6rem;margin-top:.8rem;
+    }
+    .success-msg.show{display:flex;justify-content:center;}
+    .map-placeholder{
+      height:250px;background:rgba(12,18,32,.8);
+      border:1px solid var(--border);border-radius:var(--radius-lg);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:.6rem;margin-top:1.2rem;color:var(--muted);font-size:2.5rem;
+    }
+    .map-placeholder p{font-size:.85rem;color:var(--muted);}
+
+    /* =============================================
+       CV SECTION
+    ============================================= */
+    .cv-section{
+      background:linear-gradient(135deg,rgba(0,30,100,.6),rgba(0,10,40,.8));
+      border:1px solid rgba(0,98,255,.2);border-radius:var(--radius-lg);
+      padding:3rem 4rem;
+      display:flex;align-items:center;justify-content:space-between;gap:2rem;
+      flex-wrap:wrap;margin:60px 0 0;position:relative;overflow:hidden;
+    }
+    .cv-section::before{
+      content:'';position:absolute;right:-60px;top:-60px;
+      width:250px;height:250px;border-radius:50%;
+      background:radial-gradient(circle,rgba(0,98,255,.15),transparent 70%);
+    }
+    .cv-text h3{font-size:1.6rem;font-weight:800;margin-bottom:.4rem;}
+    .cv-text p{color:var(--muted);font-size:.95rem;}
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:70px 0 28px;}
+    .footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:3rem;margin-bottom:3rem;}
+    .f-brand-logo{
+      font-size:1.5rem;font-weight:800;
+      background:linear-gradient(135deg,var(--white),var(--cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:.7rem;
+    }
+    .f-brand-logo span{-webkit-text-fill-color:var(--cyan);}
+    .f-brand p{font-size:.83rem;color:var(--muted);line-height:1.8;max-width:250px;}
+    .f-social{display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap;}
+    .f-col-title{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:1.1rem;}
+    .f-col a{display:block;font-size:.83rem;color:var(--muted);margin-bottom:.65rem;transition:color .25s,transform .25s;}
+    .f-col a:hover{color:var(--cyan);transform:translateX(4px);}
+    .f-col p{font-size:.83rem;color:var(--muted);margin-bottom:.65rem;}
+    .footer-bottom{
+      border-top:1px solid var(--border);padding-top:1.5rem;
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:1rem;font-size:.78rem;color:var(--muted);
+    }
+    .footer-bottom span{color:var(--cyan);}
+
+    /* Back to top */
+    .btt{
+      position:fixed;bottom:26px;right:26px;
+      width:46px;height:46px;border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),#0048c2);
+      color:#fff;display:flex;align-items:center;justify-content:center;
+      font-size:1rem;z-index:800;border:none;cursor:pointer;
+      opacity:0;transform:translateY(14px);transition:var(--t);
+      box-shadow:0 6px 24px rgba(0,98,255,.45);
+    }
+    .btt.show{opacity:1;transform:translateY(0);}
+    .btt:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,98,255,.6);}
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media(max-width:1100px){
+      .services-grid{grid-template-columns:repeat(2,1fr);}
+      .projects-grid{grid-template-columns:repeat(2,1fr);}
+      .testi-grid{grid-template-columns:repeat(2,1fr);}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr;text-align:center;gap:3rem;}
+      .hero-desc,.hero-btns,.hero-stats{margin-left:auto;margin-right:auto;}
+      .hero-btns{justify-content:center;}
+      .hero-stats{justify-content:center;}
+      .hero-visual{max-width:400px;margin:0 auto;}
+      .about-grid{grid-template-columns:1fr;gap:3rem;}
+      .about-img-wrap{max-width:360px;margin:0 auto;}
+      .skills-wrap{grid-template-columns:1fr;}
+      .stats-row{grid-template-columns:repeat(2,1fr);}
+      .contact-grid{grid-template-columns:1fr;}
+      .nav-links{display:none;}
+      .hbg{display:flex;}
+      .nav{padding:0 1.5rem;}
+      .sec{padding:72px 0;}
+      .cv-section{padding:2rem;text-align:center;justify-content:center;}
+    }
+    @media(max-width:640px){
+      .services-grid{grid-template-columns:1fr;}
+      .projects-grid{grid-template-columns:1fr;}
+      .testi-grid{grid-template-columns:1fr;}
+      .stats-row{grid-template-columns:1fr 1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+      .form-row2{grid-template-columns:1fr;}
+      .mvv-grid{grid-template-columns:1fr;}
+      .mvv-card.span2{grid-column:span 1;}
+      .sec{padding:55px 0;}
+    }
+    @media(max-width:468px){
+      .hero-h1{font-size:2.1rem;}
+      .hero-btns{flex-direction:column;align-items:center;}
+      .hero-stats{gap:1.5rem;}
+      .nav{padding:0 1rem;}
+      .container{padding:0 1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- CURSOR -->
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+  <div class="splash-logo">V<span>YNEX</span></div>
+  <div class="splash-tagline">Transforming Ideas into Digital Reality</div>
+  <div class="splash-track"><div class="splash-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <a href="#home" class="nav-logo">V<span>YNEX</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta-btn">Start a Project →</a>
+  </div>
+  <button class="hbg" id="hbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#home" class="drawer-link">Home</a>
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#services" class="drawer-link">Services</a>
+  <a href="#skills" class="drawer-link">Skills</a>
+  <a href="#projects" class="drawer-link">Projects</a>
+  <a href="#testimonials" class="drawer-link">Testimonials</a>
+  <a href="#contact" class="drawer-link">Contact</a>
+  <a href="#contact" class="drawer-link m-cta">Start a Project →</a>
+</div>
+
+<!-- ====================== HERO ====================== -->
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge" data-aos="fade-down" data-aos-delay="100">
+        <span class="hero-badge-dot"></span>Based in Nairobi, Kenya 🌍
+      </div>
+      <h1 class="hero-h1" data-aos="fade-up" data-aos-delay="150">
+        <span class="line1">We Build Software</span>
+        <span class="line2">That Solves Problems.</span>
+      </h1>
+      <div class="hero-typewriter" data-aos="fade-up" data-aos-delay="200">
+        <span id="tw-text"></span><span class="tw-cursor"></span>
+      </div>
+      <p class="hero-desc" data-aos="fade-up" data-aos-delay="250">
+        Vynex Technologies crafts high-performance web apps, enterprise systems, and digital solutions for forward-thinking African businesses.
+      </p>
+      <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View Our Work</a>
+        <a href="#contact" class="btn btn-ghost">Start a Project →</a>
+        <a href="cv.pdf" download="Vincent_Imbosa_CV.pdf" class="btn btn-gold"><i class="fas fa-download"></i> Download CV</a>
+      </div>
+      <div class="hero-stats" data-aos="fade-up" data-aos-delay="350">
+        <div><span class="hs-num counter" data-target="50" data-suffix="+">0</span><span class="hs-label">Projects Done</span></div>
+        <div><span class="hs-num counter" data-target="30" data-suffix="+">0</span><span class="hs-label">Happy Clients</span></div>
+        <div><span class="hs-num counter" data-target="100" data-suffix="%">0</span><span class="hs-label">Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+      <div class="fb"><span class="fb-dot"></span>⚡ 98 Performance Score</div>
+      <div class="hero-glow-card">
+        <div class="hero-glow-icon"><i class="fas fa-rocket"></i></div>
+        <div class="hero-glow-text">
+          <strong>Ready to launch your digital transformation?</strong><br>
+          Let's build something extraordinary together.
+        </div>
+      </div>
+      <div class="fb"><i class="fas fa-check-circle" style="color:#4ade80"></i> Trusted by 30+ clients</div>
+    </div>
+  </div>
+  <svg style="position:absolute;bottom:-1px;left:0;width:100%;z-index:2" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,40 C360,80 1080,0 1440,50 L1440,60 L0,60 Z" fill="#080d18"/></svg>
+</section>
+
+<!-- ====================== ABOUT ====================== -->
+<section class="sec sec-alt" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&q=80" alt="Vynex team at work in Nairobi" class="about-img" loading="lazy" />
+        <div class="about-float-card">
+          <span class="afc-num">5+</span>
+          <span class="afc-label">Years of Experience</span>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="sec-tag"><i class="fas fa-info-circle"></i> Who We Are</div>
+        <h2 class="sec-title">Built for Africa.<br>Trusted <span class="hl">Globally.</span></h2>
+        <div class="divider"></div>
+        <p class="about-intro" style="margin-top:1.2rem">
+          <strong>Vynex Technologies</strong> is a modern ICT and digital solutions company dedicated to empowering businesses through innovative technology. Rooted in Africa's dynamic tech ecosystem, we deliver world-class digital services tailored for the modern era.
+        </p>
+        <div class="mvv-grid">
+          <div class="mvv-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="mvv-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Mission</h3>
+            <p>Deliver innovative, affordable, and impactful digital solutions that transform businesses across Africa.</p>
+          </div>
+          <div class="mvv-card" data-aos="zoom-in" data-aos-delay="200">
+            <div class="mvv-icon"><i class="fas fa-eye"></i></div>
+            <h3>Vision</h3>
+            <p>Be Africa's most trusted ICT partner — a beacon of digital excellence and technological advancement.</p>
+          </div>
+          <div class="mvv-card span2" data-aos="zoom-in" data-aos-delay="300">
+            <div class="mvv-icon"><i class="fas fa-gem"></i></div>
+            <h3>Core Values</h3>
+            <div class="values-tags">
+              <span class="v-tag">Innovation</span>
+              <span class="v-tag">Integrity</span>
+              <span class="v-tag">Excellence</span>
+              <span class="v-tag">Client Focus</span>
+              <span class="v-tag">Collaboration</span>
+              <span class="v-tag">Speed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SERVICES ====================== -->
+<section class="sec" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-aos="fade-up"><i class="fas fa-cogs"></i> What We Do</div>
+      <h2 class="sec-title" data-aos="fade-up" data-aos-delay="80">Services That <span class="hl">Scale Your Business</span></h2>
+      <div class="divider" data-aos="fade-up" data-aos-delay="120"></div>
+      <p class="sec-sub" data-aos="fade-up" data-aos-delay="150">End-to-end digital solutions crafted with precision and passion for African businesses and beyond.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="svc-icon"><i class="fas fa-code"></i></div>
+        <div class="svc-name">Web Development</div>
+        <div class="svc-desc">Beautiful, fast, responsive websites built with modern frameworks for maximum impact.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="svc-icon"><i class="fas fa-desktop"></i></div>
+        <div class="svc-name">System Development</div>
+        <div class="svc-desc">Custom enterprise systems and management platforms tailored to your workflow.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="svc-icon"><i class="fas fa-lightbulb"></i></div>
+        <div class="svc-name">ICT Consultancy</div>
+        <div class="svc-desc">Strategic technology advisory to optimize your digital infrastructure and workflows.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="svc-icon"><i class="fas fa-network-wired"></i></div>
+        <div class="svc-name">Networking</div>
+        <div class="svc-desc">Professional LAN/WAN setup, VPN configuration and network management.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="svc-icon"><i class="fas fa-palette"></i></div>
+        <div class="svc-name">Graphic Design</div>
+        <div class="svc-desc">Stunning visual identities, logos, branding materials and marketing graphics.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="svc-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="svc-name">Computer Packages Training</div>
+        <div class="svc-desc">Professional ICT training in Microsoft Office, Google Suite, and essential tools.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="480">
+        <div class="svc-icon"><i class="fas fa-download"></i></div>
+        <div class="svc-name">Software Installation</div>
+        <div class="svc-desc">Licensed software procurement, installation, configuration and support.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="560">
+        <div class="svc-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="svc-name">Cyber Services</div>
+        <div class="svc-desc">Security assessments, threat mitigation, data protection and digital security training.</div>
+        <div class="svc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SKILLS ====================== -->
+<section class="sec sec-alt" id="skills">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-aos="fade-up"><i class="fas fa-chart-bar"></i> Tech Stack</div>
+      <h2 class="sec-title" data-aos="fade-up" data-aos-delay="80">Skills & <span class="hl">Expertise</span></h2>
+      <div class="divider" data-aos="fade-up" data-aos-delay="120"></div>
+      <p class="sec-sub" data-aos="fade-up" data-aos-delay="150">Years of hands-on experience across a broad range of technologies and digital disciplines.</p>
+    </div>
+    <div class="skills-wrap" id="skillsWrap">
+      <div class="skill-row" data-aos="fade-right">
+        <div class="skill-meta"><span class="skill-name">HTML5 & CSS3</span><span class="skill-pct">96%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="96"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-left">
+        <div class="skill-meta"><span class="skill-name">JavaScript (ES6+)</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-right" data-aos-delay="60">
+        <div class="skill-meta"><span class="skill-name">Firebase & NoSQL</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-left" data-aos-delay="60">
+        <div class="skill-meta"><span class="skill-name">PHP & MySQL</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-right" data-aos-delay="120">
+        <div class="skill-meta"><span class="skill-name">Networking & Infrastructure</span><span class="skill-pct">82%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-left" data-aos-delay="120">
+        <div class="skill-meta"><span class="skill-name">Graphic Design (Adobe)</span><span class="skill-pct">78%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-right" data-aos-delay="180">
+        <div class="skill-meta"><span class="skill-name">ICT Support & Consultancy</span><span class="skill-pct">92%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="92"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-left" data-aos-delay="180">
+        <div class="skill-meta"><span class="skill-name">Cyber Security</span><span class="skill-pct">75%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-right" data-aos-delay="240">
+        <div class="skill-meta"><span class="skill-name">React & Modern Frameworks</span><span class="skill-pct">72%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="72"></div></div>
+      </div>
+      <div class="skill-row" data-aos="fade-left" data-aos-delay="240">
+        <div class="skill-meta"><span class="skill-name">AI & Machine Learning</span><span class="skill-pct">65%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-w="65"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== STATS STRIP ====================== -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-row">
+      <div data-aos="zoom-in"><span class="st-num counter" data-target="50" data-suffix="+">0</span><span class="st-label">Projects Delivered</span></div>
+      <div data-aos="zoom-in" data-aos-delay="100"><span class="st-num counter" data-target="30" data-suffix="+">0</span><span class="st-label">Happy Clients</span></div>
+      <div data-aos="zoom-in" data-aos-delay="200"><span class="st-num counter" data-target="5" data-suffix="+">0</span><span class="st-label">Years Experience</span></div>
+      <div data-aos="zoom-in" data-aos-delay="300"><span class="st-num counter" data-target="100" data-suffix="%">0</span><span class="st-label">Satisfaction Rate</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== PROJECTS ====================== -->
+<section class="sec" id="projects">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-aos="fade-up"><i class="fas fa-layer-group"></i> Featured Work</div>
+      <h2 class="sec-title" data-aos="fade-up" data-aos-delay="80">Projects That <span class="hl">Deliver Results</span></h2>
+      <div class="divider" data-aos="fade-up" data-aos-delay="120"></div>
+      <p class="sec-sub" data-aos="fade-up" data-aos-delay="150">Real solutions built for real challenges — with measurable, lasting impact.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="proj-thumb">
+          <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=700&q=80" alt="Spin & Sparkle Laundry Website" loading="lazy" />
+          <div class="proj-overlay"></div>
+          <div class="proj-tags">
+            <span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">Spin & Sparkle Laundry</div>
+          <p class="proj-desc">A modern, responsive business website featuring online booking, service catalog, price list, and customer contact portal. Live in Nairobi.</p>
+          <div class="proj-links">
+            <a href="https://www.spinandsparkle.co.ke" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="proj-thumb">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700&q=80" alt="College Management System" loading="lazy" />
+          <div class="proj-overlay"></div>
+          <div class="proj-tags">
+            <span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">Firebase</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">College Management System</div>
+          <p class="proj-desc">Comprehensive platform with student registration, attendance tracking, grade management, and full admin dashboards.</p>
+          <div class="proj-links">
+            <a href="https://vinnycent843.github.io/UCST-Management-System/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/vinnycent843/UCST-Management-System" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="proj-thumb">
+          <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=700&q=80" alt="Energy Equity AI System" loading="lazy" />
+          <div class="proj-overlay"></div>
+          <div class="proj-tags">
+            <span class="p-tag">AI</span><span class="p-tag">JavaScript</span><span class="p-tag">Analytics</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">Energy Equity AI System</div>
+          <p class="proj-desc">AI-driven platform addressing energy access inequality — analyzing real-time data to drive sustainable energy solutions across Africa.</p>
+          <div class="proj-links">
+            <a href="https://vinnycent843.github.io/ENERGY-EQUITY-AI-SYSTEM" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/vinnycent843/ENERGY-EQUITY-AI-SYSTEM" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cv-section" data-aos="zoom-in">
+      <div class="cv-text">
+        <h3>Want to know more about my work?</h3>
+        <p>Download my full CV for a complete overview of skills, experience and education.</p>
+      </div>
+      <a href="cv.pdf" download="Vincent_Imbosa_CV.pdf" class="btn btn-gold"><i class="fas fa-file-download"></i> Download Full CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== TESTIMONIALS ====================== -->
+<section class="sec sec-alt" id="testimonials">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-aos="fade-up"><i class="fas fa-star"></i> Client Love</div>
+      <h2 class="sec-title" data-aos="fade-up" data-aos-delay="80">What <span class="hl">Clients Say</span></h2>
+      <div class="divider" data-aos="fade-up" data-aos-delay="120"></div>
+      <p class="sec-sub" data-aos="fade-up" data-aos-delay="150">Real feedback from real clients — we let results speak.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Vynex completely transformed our online presence. The website is modern, fast, and our bookings increased 3x within the first month of launch!"</p>
+        <div class="testi-author"><div class="t-avatar">SM</div><div><div class="t-name">Sarah Mwangi</div><div class="t-role">CEO, Spin & Sparkle</div></div></div>
+      </div>
+      <div class="testi-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The college management system revolutionized our operations. It's intuitive, reliable, and the post-launch support from Vynex is truly exceptional."</p>
+        <div class="testi-author"><div class="t-avatar">JO</div><div><div class="t-name">James Otieno</div><div class="t-role">Director, UCST College</div></div></div>
+      </div>
+      <div class="testi-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Working with Vynex on our network upgrade was seamless — professional, on-time, and well within budget. Best ICT partner we've had."</p>
+        <div class="testi-author"><div class="t-avatar">AK</div><div><div class="t-name">Amina Kamau</div><div class="t-role">IT Manager, TechCorp KE</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FAQ ====================== -->
+<section class="sec" id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-aos="fade-up"><i class="fas fa-question-circle"></i> Got Questions?</div>
+      <h2 class="sec-title" data-aos="fade-up" data-aos-delay="80">Frequently Asked <span class="hl">Questions</span></h2>
+      <div class="divider" data-aos="fade-up" data-aos-delay="120"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q"><span>What services does Vynex offer?</span><div class="faq-ico"><i class="fas fa-plus"></i></div></div>
+        <div class="faq-a">We offer Web Development, System Development, ICT Consultancy, Networking, Graphic Design, Computer Packages Training, Software Installation, and Cyber Security services — all under one roof.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="60">
+        <div class="faq-q"><span>How long does a typical project take?</span><div class="faq-ico"><i class="fas fa-plus"></i></div></div>
+        <div class="faq-a">Project timelines depend on complexity. A basic website typically takes 1–2 weeks, while an enterprise system can take 4–12 weeks. We always set clear timelines before starting.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="120">
+        <div class="faq-q"><span>Do you offer post-launch support?</span><div class="faq-ico"><i class="fas fa-plus"></i></div></div>
+        <div class="faq-a">Absolutely. We offer ongoing maintenance packages, security updates, content updates, performance monitoring, and technical support after every project launch.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="180">
+        <div class="faq-q"><span>Where are you based and do you work remotely?</span><div class="faq-ico"><i class="fas fa-plus"></i></div></div>
+        <div class="faq-a">We are headquartered in Nairobi, Kenya, and serve clients across Africa and internationally. We work both on-site and fully remotely — whichever works best for you.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="240">
+        <div class="faq-q"><span>How do I get a quote?</span><div class="faq-ico"><i class="fas fa-plus"></i></div></div>
+        <div class="faq-a">Fill out our contact form below, send a WhatsApp message to +254 758 552 189, or email us. We respond within 24 hours with a detailed, transparent proposal.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="faq-q"><span>What makes Vynex different from other agencies?</span><div class="faq-ico"><i class="fas fa-plus"></i></div></div>
+        <div class="faq-a">We combine African market understanding with global-standard technical expertise. We offer transparent pricing, fast delivery, dedicated post-launch support, and we genuinely care about results — not just deliverables.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CONTACT ====================== -->
+<section class="sec sec-alt2" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-aos="fade-up"><i class="fas fa-paper-plane"></i> Get In Touch</div>
+      <h2 class="sec-title" data-aos="fade-up" data-aos-delay="80">Let's <span class="hl">Connect</span></h2>
+      <div class="divider" data-aos="fade-up" data-aos-delay="120"></div>
+      <p class="sec-sub" data-aos="fade-up" data-aos-delay="150">Ready to transform your idea into digital reality? Let's make it happen.</p>
+    </div>
+    <div class="contact-grid">
+      <div data-aos="fade-right">
+        <div class="ci-card">
+          <div class="ci-row">
+            <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+            <div><div class="ci-label">Phone / WhatsApp</div><div class="ci-val"><a href="tel:+254758552189">+254 758 552 189</a></div></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:imbosavincent3@gmail.com">imbosavincent3@gmail.com</a></div></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="ci-label">Location</div><div class="ci-val">Nairobi, Kenya</div></div>
+          </div>
+          <div class="social-row">
+            <a href="https://wa.me/254758552189" target="_blank" class="soc-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://x.com/Vin_Imbosa" target="_blank" class="soc-btn" aria-label="X Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.tiktok.com/@vincentimbosa2" target="_blank" class="soc-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://instagram.com/vincentimbosa" target="_blank" class="soc-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com/imbosavinnycent" target="_blank" class="soc-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://github.com/vinnycent843" target="_blank" class="soc-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <a href="https://wa.me/254758552189?text=Hello%20Vynex%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;justify-content:center;margin-top:.8rem"><i class="fab fa-whatsapp"></i> Chat on WhatsApp Now</a>
+        <div class="map-placeholder">
+          <div><i class="fas fa-map-marked-alt" style="color:var(--blue);"></i></div>
+          <p>Nairobi, Kenya 📍</p>
+          <a href="https://maps.google.com/?q=Nairobi+Kenya" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:.4rem">Open in Google Maps →</a>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="cf-card">
+          <div class="form-tabs">
+            <button class="f-tab active" data-form="contactForm">Send Message</button>
+            <button class="f-tab" data-form="bookingForm">Book a Service</button>
+          </div>
+          <!-- Contact Form -->
+          <form class="cf active" id="contactForm" novalidate>
+            <div class="form-row2">
+              <div class="fg"><label>Full Name</label><input type="text" id="contactName" placeholder="Jane Doe" required /></div>
+              <div class="fg"><label>Email</label><input type="email" id="contactEmail" placeholder="jane@email.com" required /></div>
+            </div>
+            <div class="fg"><label>Phone (optional)</label><input type="tel" id="contactPhone" placeholder="+254 7XX XXX XXX" /></div>
+            <div class="fg"><label>Message</label><textarea id="contactMessage" placeholder="Tell us about your project..." required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+          <!-- Booking Form -->
+          <form class="cf" id="bookingForm" novalidate>
+            <div class="form-row2">
+              <div class="fg"><label>Full Name</label><input type="text" id="bookingName" placeholder="Jane Doe" required /></div>
+              <div class="fg"><label>Email</label><input type="email" id="bookingEmail" placeholder="jane@email.com" required /></div>
+            </div>
+            <div class="fg">
+              <label>Service Needed</label>
+              <select id="bookingService" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="Web Development">Web Development</option>
+                <option value="System Development">System Development</option>
+                <option value="ICT Consultancy">ICT Consultancy</option>
+                <option value="Networking">Networking</option>
+                <option value="Graphic Design">Graphic Design</option>
+                <option value="Computer Packages Training">Computer Packages Training</option>
+                <option value="Software Installation">Software Installation</option>
+                <option value="Cyber Security">Cyber Security</option>
+              </select>
+            </div>
+            <div class="fg"><label>Preferred Date</label><input type="date" id="bookingDate" required /></div>
+            <div class="fg"><label>Project Details</label><textarea id="bookingDetails" rows="3" placeholder="Describe your project requirements..."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+          </form>
+          <div class="success-msg" id="successMsg"><i class="fas fa-check-circle"></i> Message sent! We'll reply within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="f-brand-logo">V<span>YNEX</span></div>
+        <p>Transforming Ideas into Digital Reality — premium ICT solutions for Africa and the world, built with passion.</p>
+        <div class="f-social">
+          <a href="https://wa.me/254758552189" target="_blank" class="soc-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://x.com/Vin_Imbosa" target="_blank" class="soc-btn" aria-label="X Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.tiktok.com/@vincentimbosa2" target="_blank" class="soc-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://instagram.com/vincentimbosa" target="_blank" class="soc-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://facebook.com/imbosavinnycent" target="_blank" class="soc-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <div class="f-col-title">Quick Links</div>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="f-col">
+        <div class="f-col-title">Services</div>
+        <a href="#services">Web Development</a>
+        <a href="#services">System Development</a>
+        <a href="#services">ICT Consultancy</a>
+        <a href="#services">Networking</a>
+        <a href="#services">Graphic Design</a>
+        <a href="#services">Cyber Security</a>
+      </div>
+      <div class="f-col">
+        <div class="f-col-title">Contact Info</div>
+        <p><i class="fas fa-phone-alt" style="color:var(--cyan);width:18px;margin-right:6px"></i> +254 758 552 189</p>
+        <p><i class="fab fa-whatsapp" style="color:var(--cyan);width:18px;margin-right:6px"></i> +254 758 552 189</p>
+        <p><i class="fas fa-envelope" style="color:var(--cyan);width:18px;margin-right:6px"></i> imbosavincent3@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt" style="color:var(--cyan);width:18px;margin-right:6px"></i> Nairobi, Kenya</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr"></span> <span>Vynex Technologies</span>. All rights reserved.</p>
+      <p>Built with ❤️ in <span>Kenya</span> for Africa &amp; the World.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+/* ================================================
+   INIT
+================================================ */
+AOS.init({ duration: 750, once: true, offset: 60, easing: 'ease-out-cubic' });
+
+/* ================================================
+   SPLASH
+================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 1600);
+});
+
+/* ================================================
+   CUSTOM CURSOR
+================================================ */
+const dot  = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function moveCursor() {
+  rx += (mx - rx) * .12; ry += (my - ry) * .12;
+  dot.style.cssText  = `left:${mx}px;top:${my}px`;
+  ring.style.cssText = `left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(moveCursor);
+})();
+document.querySelectorAll('a,button,.svc-card,.proj-card,.testi-card,.faq-q').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+});
+
+/* ================================================
+   SCROLL PROGRESS
+================================================ */
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scrollBar').style.width = p + '%';
+});
+
+/* ================================================
+   NAVBAR
+================================================ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40));
+
+/* Mobile Drawer */
+const hbg = document.getElementById('hbg');
+const drawer = document.getElementById('mobileDrawer');
+const overlay = document.getElementById('drawerOverlay');
+function openDrawer()  { hbg.classList.add('open'); drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeDrawer() { hbg.classList.remove('open'); drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; }
+hbg.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
+overlay.addEventListener('click', closeDrawer);
+document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
+
+/* Active nav on scroll */
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  document.querySelectorAll('.nav-links a, .mobile-drawer a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${cur}`);
+  });
+}, { passive: true });
+
+/* Smooth scroll offset for fixed nav */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 72, behavior: 'smooth' }); }
+  });
+});
+
+/* ================================================
+   HERO PARTICLE CANVAS
+================================================ */
+(function initParticles() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x  = Math.random() * W;
+      this.y  = Math.random() * H;
+      this.vx = (Math.random() - .5) * .4;
+      this.vy = (Math.random() - .5) * .4;
+      this.r  = Math.random() * 1.5 + .5;
+      this.a  = Math.random() * .5 + .1;
+    }
+    move() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0 || this.x > W) this.vx *= -1;
+      if (this.y < 0 || this.y > H) this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,180,255,${this.a})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function connectParticles() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0,98,255,${.12 * (1 - dist/120)})`;
+          ctx.lineWidth = .5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.move(); p.draw(); });
+    connectParticles();
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ================================================
+   TYPEWRITER EFFECT
+================================================ */
+(function typewriter() {
+  const el   = document.getElementById('tw-text');
+  const words = ['Web Apps that Impress.', 'Systems that Scale.', 'Ideas Transformed.', 'Africa Going Digital.'];
+  let wi = 0, ci = 0, del = false;
+  function type() {
+    const w = words[wi];
+    el.textContent = del ? w.slice(0, ci-1) : w.slice(0, ci+1);
+    del ? ci-- : ci++;
+    if (!del && ci === w.length) { setTimeout(() => { del = true; type(); }, 2000); return; }
+    if (del && ci === 0) { del = false; wi = (wi+1) % words.length; }
+    setTimeout(type, del ? 55 : 105);
+  }
+  setTimeout(type, 800);
+})();
+
+/* ================================================
+   ANIMATED COUNTERS
+================================================ */
+function animateCounters(els) {
+  els.forEach(el => {
+    const target  = +el.dataset.target;
+    const suffix  = el.dataset.suffix || '';
+    const dur = 2000;
+    const step = target / (dur / 16);
+    let cur = 0;
+    const tick = () => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur < target) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounters(e.target.querySelectorAll('.counter'));
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .4 });
+document.querySelectorAll('.hero-stats, .stats-row').forEach(el => counterObs.observe(el));
+
+/* ================================================
+   SKILL BARS
+================================================ */
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+      skillObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .2 });
+const sw = document.getElementById('skillsWrap');
+if (sw) skillObs.observe(sw);
+
+/* ================================================
+   FAQ ACCORDION
+================================================ */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ================================================
+   FORM TABS
+================================================ */
+document.querySelectorAll('.f-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.f-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.cf').forEach(f => f.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.form).classList.add('active');
+  });
+});
+
+/* ================================================
+   BACK TO TOP
+================================================ */
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 500), { passive: true });
+btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ================================================
+   FOOTER YEAR
+================================================ */
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+<!-- =============================================
+     FIREBASE INTEGRATION - PRODUCTION READY
+     ============================================= -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<script>
+// Your Firebase configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyDkzqN1V0nixBOEZBpPfMVdGmDEceU0Tho",
+    authDomain: "vynex-techologies.firebaseapp.com",
+    projectId: "vynex-techologies",
+    storageBucket: "vynex-techologies.firebasestorage.app",
+    messagingSenderId: "661635590160",
+    appId: "1:661635590160:web:559951d751979ed93d4295"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+console.log("✅ Firebase Connected - Vynex Technologies");
+
+// Service prices for bookings
+const servicePrices = {
+    'Web Development': 15000,
+    'System Development': 25000,
+    'ICT Consultancy': 10000,
+    'Networking': 8000,
+    'Graphic Design': 5000,
+    'Computer Packages Training': 3000,
+    'Software Installation': 2000,
+    'Cyber Security': 12000
+};
+
+// Show notification function
+function showNotification(message, isError = false) {
+    // Remove existing notification
+    const existing = document.querySelector('.firebase-notification');
+    if (existing) existing.remove();
+    
+    const notif = document.createElement('div');
+    notif.className = 'firebase-notification';
+    notif.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 10000;
+        padding: 15px 20px;
+        border-radius: 12px;
+        background: ${isError ? '#dc2626' : '#10b981'};
+        color: white;
+        font-weight: 600;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        animation: slideIn 0.3s ease;
+        cursor: pointer;
+    `;
+    notif.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${message}`;
+    document.body.appendChild(notif);
+    
+    // Add animation style if not exists
+    if (!document.querySelector('#notif-style')) {
+        const style = document.createElement('style');
+        style.id = 'notif-style';
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    setTimeout(() => {
+        notif.style.animation = 'fadeOut 0.3s ease';
+        setTimeout(() => notif.remove(), 300);
+    }, 5000);
+    notif.onclick = () => notif.remove();
+}
+
+// ============================================
+// CONTACT FORM HANDLER
+// ============================================
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('contactName')?.value || '';
+        const email = document.getElementById('contactEmail')?.value || '';
+        const phone = document.getElementById('contactPhone')?.value || '';
+        const message = document.getElementById('contactMessage')?.value || '';
+        
+        if (!name || !email || !message) {
+            showNotification('Please fill in all required fields', true);
+            return;
+        }
+        
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        
+        try {
+            await db.collection("contacts").add({
+                fullName: name,
+                email: email,
+                phone: phone || '',
+                message: message,
+                type: "contact",
+                status: "unread",
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            showNotification('✓ Message sent successfully! We\'ll reply within 24 hours.');
+            contactForm.reset();
+        } catch (error) {
+            console.error("Contact error:", error);
+            showNotification('❌ Failed to send message. Please try again.', true);
+        } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+}
+
+// ============================================
+// BOOKING FORM HANDLER
+// ============================================
+const bookingForm = document.getElementById('bookingForm');
+if (bookingForm) {
+    bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('bookingName')?.value || '';
+        const email = document.getElementById('bookingEmail')?.value || '';
+        const service = document.getElementById('bookingService')?.value || '';
+        const date = document.getElementById('bookingDate')?.value || '';
+        const details = document.getElementById('bookingDetails')?.value || '';
+        
+        if (!name || !email || !service || !date) {
+            showNotification('Please fill in all required fields', true);
+            return;
+        }
+        
+        const amount = servicePrices[service] || 0;
+        
+        const submitBtn = bookingForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+        submitBtn.disabled = true;
+        
+        try {
+            await db.collection("bookings").add({
+                customerName: name,
+                customerEmail: email,
+                serviceType: service,
+                appointmentDate: date,
+                projectDetails: details || '',
+                amount: amount,
+                paymentStatus: "pending",
+                bookingStatus: "pending",
+                type: "booking",
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            showNotification(`✓ Booking submitted! ${amount > 0 ? `Amount: KES ${amount.toLocaleString()}. ` : ''}We'll contact you soon.`);
+            bookingForm.reset();
+        } catch (error) {
+            console.error("Booking error:", error);
+            showNotification('❌ Failed to submit booking. Please try again.', true);
+        } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+}
+
+console.log("✅ Firebase forms ready!");
+</script>
+
+</body>
+</html>
